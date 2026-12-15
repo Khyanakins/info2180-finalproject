@@ -1,0 +1,476 @@
+@import url('https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Cabin", BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    font-style: normal;
+    background: #f5f7fb; /* light, clean background */
+    color: #222;
+    line-height: 1.6;
+}
+
+main {
+  flex: 1;
+  padding: 2rem;
+}
+
+/* Main page title (e.g., site name or tagline) */
+h1.content-title {
+    margin: 0;
+    padding: 20px 10%;
+    background: linear-gradient(90deg, #1f4f8b, #2d7fc4); /* “auto” style blue gradient */
+    color: #fff;
+    font-size: 2rem;
+    text-align: center;
+    letter-spacing: 1px;
+}
+/* Intro paragraph under main title */
+body > p {
+  margin: 20px auto;
+  padding: 0 10%;
+}
+body > form {
+  margin: 20px 45px;
+}
+p {
+    max-width: 800px;
+    font-size: 1rem;
+    color: #333;
+}
+/* Section wrapping your form or content */
+section {
+    max-width: 900px;
+    margin: 30px auto 50px;
+    padding: 20px 10%;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+/* Section title (e.g., “Find Your Next Car”) */
+section > h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    color: #1f4f8b;
+    border-bottom: 2px solid #e0e6f0;
+    padding-bottom: 8px;
+}
+/* Wrapper div around the form */
+section > div {
+    margin-top: 15px;
+}
+/* Form styling */
+form {
+    display: grid;
+    gap: 12px 20px;
+}
+/* Labels and inputs */
+label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #333;
+}
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 0.95rem;
+    border: 1px solid #cfd6e0;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background: #fdfdff;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #2d7fc4;
+    box-shadow: 0 0 0 2px rgba(45, 127, 196, 0.15);
+    background: #ffffff;
+}
+/* Submit button */
+input[type="submit"],
+button {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 22px;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #ffffff;
+    background: linear-gradient(90deg, #e67e22, #f39c12); /* warm “call to action” */
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+input[type="submit"]:hover,
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.25);
+    background: linear-gradient(90deg, #d35400, #e67e22);
+}
+input[type="submit"]:active,
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+
+/* Header wrapper */
+header {
+   background: linear-gradient(135deg, #ffffff, #e6f0ff);
+   border-bottom: 2px solid #d0d7e2;
+   padding: 1rem 2rem;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+   position: sticky;   /* optional: keeps header on top when scrolling */
+   top: 0;
+   z-index: 100;
+}
+/* Site title */
+header h1.site-title {
+   margin: 0;
+   font-size: 2rem;
+   letter-spacing: 0.06em;
+   text-transform: uppercase;
+   color: #143b6b;         /* strong accent color */
+   text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+   font-weight: 800;
+}
+/* Main nav container */
+.main-nav ul {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+   display: flex;
+   gap: 1.5rem;
+}
+/* Individual nav links */
+.main-nav a {
+   display: inline-flex;
+   align-items: center;
+   gap: 0.3rem;
+   font-size: 0.95rem;
+   text-decoration: none;
+   color: #23405f;
+   padding: 0.4rem 0.8rem;
+   border-radius: 999px;
+   transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+/* Font Awesome icons a bit lighter */
+.main-nav a i {
+   color: #4e6fa3;
+}
+/* Hover / focus state to echo the footer’s “highlight on interaction” idea */
+.main-nav a:hover,
+.main-nav a:focus-visible {
+   background-color: #2a5bbf;
+   color: #ffffff;
+   box-shadow: 0 2px 6px rgba(42, 91, 191, 0.35);
+}
+.main-nav a:hover i,
+.main-nav a:focus-visible i {
+   color: #ffffff;
+}
+/* Optional: active / current page styling */
+.main-nav a[href="index.html"] {
+   background-color: #dde9ff   font-weight: 600;
+}
+
+/* Small-screen tweaks */
+@media (max-width: 700px) {
+   header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.75rem 1.25rem;
+   }
+   header h1 {
+      font-size: 1.6rem;
+   }
+   .main-nav ul {
+      flex-wrap: wrap;
+      gap: 0.75rem;
+   }
+   .main-nav a {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.9rem;
+   }
+}
+
+/* Always 3 columns (until it overflows). Cards get a “lift” effect on hover. */
+#product-line {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.model {
+  display: block;
+  background: white;
+  max-width: 260px;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.model > img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.model:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.18);
+}
+.model .vehicle-types {
+  visibility: hidden;
+}
+
+/* highlighting models by changing their background colours.  For the JavaScript demo */
+.vehicle {
+  padding: 0.5rem;
+  margin: 0.25rem 0;
+  border: 1px solid #ccc;
+}
+.highlight {
+  background-color: yellow;
+}
+.featured {
+  background-color: red;
+  color: #eee;
+  font-weight: bold;
+}
+.featured .vehicle-types {
+  visibility: visible;
+}
+
+/* Emphasize the top (year/make/model) */
+#cars {
+    display: flex;
+    flex-wrap: wrap;          /* allow cards to wrap onto new rows */
+    justify-content: flex-start; /* align cards from the left */
+    gap: 14px;                /* space between cards (controls row/col spacing) */
+    padding: 8px 0;           /* some vertical breathing room */
+    /* no background-color here, uses whatever the page has */
+}
+.car-card {
+  flex: 0 1 260px;          /* try to be ~260px wide; shrink if needed, don’t grow too much */
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  font-size: 14px;          /* keeps default font-family */
+  color: #222;
+  line-height: 1.2;
+}
+.suv { background-color: #FFCC99; }
+.sedan { background-color: #FFFFCC; }
+.van { background-color: #CCFFCC;}
+.minivan { background-color: #99CCCC; }
+.compact { background-color: #CCCCFF; }
+.electric { background-color: #FFF0F5; }
+.luxury { background-color: #FFDDF4; }
+.car-card .year {
+    font-weight: 700;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.car-card .make,
+.car-card .model {
+    font-weight: 600;
+}
+/* Secondary details */
+.car-card .colour,
+.car-card .vtype,
+.car-card .boughton {
+    color: #555;
+    font-size: 13px;
+}
+/* Price highlight */
+.car-card .price {
+    display: inline-block;
+    margin-top: 6px;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background-color: rgba(0, 0, 0, 0.05);  /* neutral so it works on most backgrounds */
+    font-weight: 700;
+    color: #111;
+}
+
+/* blockquote styling for quotes in the page */
+blockquote {
+  font-style: italic;
+  color: #333;
+  border-left: 4px solid #ccc;
+  padding: 0.5rem 1rem;
+}
+/* Symbol before the quote */
+blockquote::before {
+  content: "“";      /* opening quotation mark */
+  font-size: 2rem;
+  margin-right: 0.25rem;
+  vertical-align: -0.4rem;
+}
+/* Symbol after the quote */
+blockquote::after {
+  content: "”";      /* closing quotation mark */
+  font-size: 2rem;
+  margin-left: 0.25rem;
+  vertical-align: -0.4rem;
+}
+
+/* Cool button style for all of my buttons*/
+button,
+.btn {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #007bff, #0056d6);
+  color: #ffffff;
+  font-size: 1rem;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  cursor: pointer;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+  /* Smooth transitions */
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.2s ease;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+/* Hover state */
+button:hover,
+.btn:hover {
+  background: linear-gradient(135deg, #1a88ff, #0062ff);
+  box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+  transform: translateY(-1px);
+}
+/* Active (pressed) state */
+button:active,
+.btn:active {
+  background: linear-gradient(135deg, #0056d6, #0041a3);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3) inset;
+  transform: translateY(1px);
+}
+
+/* Container holds the items in rows of two */
+#service-items {
+  display: flex;
+  flex-wrap: wrap;          /* allow items to wrap to the next line */
+}
+/* Each service item: 2 per row, with a 10px gap between columns */
+.service-item {
+  box-sizing: border-box;
+  width: calc(50% - 10px);  /* two per row, minus space for margin */
+  margin-right: 10px;       /* horizontal space between the two */
+  margin-bottom: 20px;      /* vertical space between rows */
+  /* Visual style */
+  border-radius: 0;         /* square corners (edges not rounded) */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);  /* subtle shadow below */
+  padding: 10px;
+  background: #fff;
+}
+
+/* Footer styles */
+footer.site-footer {
+  background-color: #181818;
+  color: #cccccc;
+  padding: 1.5rem 1.5rem 1rem;
+  border-top: 1px solid #2a2a2a;
+  font-size: 0.9rem;
+}
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.footer-section {
+  min-width: 180px;
+}
+.footer-logo {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+}
+.footer-text {
+  margin: 0.2rem 0;
+  color: #aaaaaa;
+}
+/* Footer navigation links */
+.footer-nav h3,
+.footer-social h3 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.5rem;
+  color: #f0f0f0;
+}
+.footer-nav ul,
+.footer-social ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footer-nav li,
+.footer-social li {
+  margin-bottom: 0.3rem;
+}
+.footer-nav a,
+.footer-social a {
+  color: #bbbbbb;
+  text-decoration: none;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+.footer-nav a:hover,
+.footer-social a:hover {
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.5);
+}
+/* Social links can be inline if you prefer */
+.footer-social ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+/* Bottom row: copyright */
+.footer-bottom {
+  max-width: 1100px;
+  margin: 1rem auto 0;
+  border-top: 1px solid #2a2a2a;
+  padding-top: 0.75rem;
+  font-size: 0.8rem;
+  color: #777777;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.footer-bottom a {
+  color: #999999;
+  text-decoration: none;
+}
+.footer-bottom a:hover {
+  color: #ffffff;
+}
