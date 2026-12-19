@@ -1,0 +1,188 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #F3F4F6;
+    color: #1F2937;
+}
+
+header {
+    background-color: #1F2937;
+    color: white;
+    padding: 15px 30px;
+}
+
+header h1 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: calc(100vh - 52px);
+}
+
+aside {
+    background-color: white;
+    padding: 20px;
+    border-right: 1px solid #E5E7EB;
+}
+
+aside ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+aside li {
+    margin-bottom: 10px;
+}
+
+aside a {
+    display: block;
+    text-decoration: none;
+    color: #1F2937;
+    font-size: 15px;
+    font-weight: bold;
+    padding: 12px;
+    border-radius: 5px;
+}
+
+aside a:hover {
+    background-color: #EEF2FF;
+    color: #4F46E5;
+}
+
+aside li:last-child {
+    border-top: 1px solid #E5E7EB;
+    padding-top: 10px;
+}
+
+main {
+    padding: 30px;
+    min-width: 0;
+}
+
+.dashboard-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dashboard-heading h2 {
+    font-size: 28px;
+    margin: 0;
+}
+
+#add-contact {
+    background-color: #4F46E5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 20px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#add-contact:hover {
+    background-color: #4338CA;
+}
+
+.contact-section {
+    background-color: white;
+    padding: 20px;
+    border-radius: 5px;
+    overflow-x: auto;
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.filter {
+    background: none;
+    border: none;
+    color: #6B7280;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 8px 0;
+    border-bottom: 3px solid transparent;
+}
+
+.filter:hover {
+    color: #4F46E5;
+}
+
+.filter.active {
+    color: #4F46E5;
+    border-bottom: 3px solid #4F46E5;
+}
+
+.contact-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.contact-table th {
+    background-color: #F3F4F6;
+    text-align: left;
+    padding: 15px;
+}
+
+.contact-table td {
+    padding: 15px;
+    border-bottom: 1px solid #E5E7EB;
+    color: #6B7280;
+}
+
+.contact-table td:first-child {
+    font-weight: bold;
+    color: #1F2937;
+}
+
+.contact-table a {
+    color: #4F46E5;
+    text-decoration: none;
+}
+
+.contact-table a:hover {
+    text-decoration: underline;
+}
+
+.sales-lead, .support {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.sales-lead {
+    background-color: #FCD34D;
+    color: #1F2937;
+}
+
+.support {
+    background-color: #6366F1;
+    color: white;
+}
+
+aside a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+aside i {
+    font-size: 18px;
+}
+
+.filters i {
+    margin-right: 5px;
+}
