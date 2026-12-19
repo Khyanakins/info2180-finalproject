@@ -18,6 +18,6 @@
     </main>
     <footer>Copyright &copy; 2026 Dolphin CRM</footer>
 
-    <script src="authentication\auth.js"></script>
+    <script src="authentication/auth.js"></script>
 </body>
 </html>

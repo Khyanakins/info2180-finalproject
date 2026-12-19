@@ -18,5 +18,6 @@ document.getElementById('login-form').addEventListener('submit', async function 
         }
     } catch (error) {
         console.error('Login error:', error);
+        document.getElementById('login-error').textContent = 'Unable to log in. Please try again.';
     }
 });

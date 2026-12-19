@@ -1,4 +1,4 @@
-/*for change*/
+/*for change. dont reimport unless you want to wipe out all existing database data*/
 
 DROP DATABASE IF EXISTS dolphin_crm;
 
