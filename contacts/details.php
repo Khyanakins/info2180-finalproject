@@ -1,3 +1,4 @@
+
 <?php
 require_once __DIR__ . '/contact_guard.php';
 require_once __DIR__ . '/../users/db.php';
@@ -9,7 +10,7 @@ if (!validContactId($contactId)) {
     exit('Invalid contact ID.');
 }
 
-// Retrieve contact details and the names of the creator and assigned user.
+// Retrieve contact details, creator and assigned user.
 $sql = "
     SELECT
         c.*,
@@ -32,7 +33,7 @@ if (!$contact) {
     exit('Contact not found.');
 }
 
-// Retrieve all notes belonging to this contact.
+// Retrieve notes belonging to this contact.
 $noteStmt = $pdo->prepare("
     SELECT
         n.comment,
@@ -48,34 +49,14 @@ $noteStmt = $pdo->prepare("
 $noteStmt->execute(['contact_id' => (int) $contactId]);
 $notes = $noteStmt->fetchAll();
 
-$csrfToken = $_SESSION['contact_csrf'];
+$csrfToken = $_SESSION['contact_csrf'] ?? '';
 
-function contactDate($date): string
+// Format database dates for display.
+function contactDate(string $date): string
 {
     return date('F j, Y, g:i a', strtotime($date));
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>Dolphin CRM - Contact Details</title>
-
-    <link rel="stylesheet" href="contacts.css">
-    <script src="contacts.js" defer></script>
-</head>
-<body>
-
-<header class="contact-header">
-    <h1>Dolphin CRM</h1>
-</header>
-
-<nav class="contact-nav" aria-label="Main navigation">
-    <a href="../dashboard.php">Home</a>
-    <a href="../authentication/logout.php">Logout</a>
-</nav>
 
 <main class="contact-container" id="contact-content"
       data-contact-id="<?= contactEscape($contact['id']) ?>">
@@ -88,7 +69,7 @@ function contactDate($date): string
             <p>View and manage this contact's information.</p>
         </div>
 
-        <a href="../dashboard.php" class="back-link">Back</a>
+        <a href="#" class="back-link" id="back-to-contacts">Back</a>
     </section>
 
     <section class="contact-panel">
@@ -159,10 +140,8 @@ function contactDate($date): string
         <form id="assign-form" class="contact-action-form">
             <input type="hidden" name="contact_id"
                    value="<?= (int) $contact['id'] ?>">
-
             <input type="hidden" name="csrf_token"
                    value="<?= contactEscape($csrfToken) ?>">
-
             <input type="hidden" name="action" value="assign">
 
             <button type="submit">Assign to me</button>
@@ -171,10 +150,8 @@ function contactDate($date): string
         <form id="type-form" class="contact-action-form">
             <input type="hidden" name="contact_id"
                    value="<?= (int) $contact['id'] ?>">
-
             <input type="hidden" name="csrf_token"
                    value="<?= contactEscape($csrfToken) ?>">
-
             <input type="hidden" name="action" value="type">
 
             <label for="contact-type">Change Contact Type</label>
@@ -204,7 +181,9 @@ function contactDate($date): string
             <?php else: ?>
                 <?php foreach ($notes as $note): ?>
                     <article class="note">
-                        <p class="note-comment"><?= contactEscape($note['comment']) ?></p>
+                        <p class="note-comment">
+                            <?= contactEscape($note['comment']) ?>
+                        </p>
 
                         <p class="note-meta">
                             Added by
@@ -226,7 +205,6 @@ function contactDate($date): string
         <form id="note-form">
             <input type="hidden" name="contact_id"
                    value="<?= (int) $contact['id'] ?>">
-
             <input type="hidden" name="csrf_token"
                    value="<?= contactEscape($csrfToken) ?>">
 
@@ -246,6 +224,3 @@ function contactDate($date): string
     </section>
 
 </main>
-
-</body>
-</html>
