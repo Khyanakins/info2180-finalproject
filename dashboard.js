@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function() {
 
     const content = document.getElementById("crm-content");
@@ -40,71 +41,164 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }
 
+    // Load and display a contact's details
+    async function loadContactDetails(contactId) {
+
+        const response = await fetch(
+            "view-contact.php?id=" + encodeURIComponent(contactId)
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load contact details.");
+        }
+
+        const html = await response.text();
+
+        content.innerHTML = html;
+    }
+
+    // Handle contact page buttons and navigation
     content.addEventListener("click", async function(event) {
 
-    // Handle contact filters
-    const button = event.target.closest(".filter");
+        // Handle contact filters
+        const button = event.target.closest(".filter");
 
-    if (button) {
+        if (button) {
 
-        const filters = content.querySelectorAll(".filter");
+            const filters = content.querySelectorAll(".filter");
 
-        filters.forEach(function(filter) {
-            filter.classList.remove("active");
-        });
+            filters.forEach(function(filter) {
+                filter.classList.remove("active");
+            });
 
-        button.classList.add("active");
+            button.classList.add("active");
 
-        loadContacts(button.dataset.filter);
-        return;
-    }
+            loadContacts(button.dataset.filter);
+            return;
+        }
 
-    // Handle View Contact
-    const viewButton = event.target.closest(".view-contact");
-    // Handle Back to Contacts
-    const backButton = event.target.closest("#back-to-contacts");
+        // Handle Back to Contacts
+        const backButton = event.target.closest("#back-to-contacts");
 
-    if (backButton) {
+        if (backButton) {
+
+            event.preventDefault();
+
+            content.innerHTML = dashboard;
+
+            loadContacts();
+
+            return;
+        }
+
+        // Handle View Contact
+        const viewButton = event.target.closest(".view-contact");
+
+        if (viewButton) {
+
+            event.preventDefault();
+
+            const contactId = viewButton.dataset.id;
+
+            try {
+                await loadContactDetails(contactId);
+            } catch (error) {
+                console.error(error);
+                alert(error.message);
+            }
+
+            return;
+        }
+
+        // Handle View Contact actions
+        const actionButton = event.target.closest(
+            "#save-note, #assign-to-me, #switch-contact-type"
+        );
+
+        if (!actionButton) {
+            return;
+        }
 
         event.preventDefault();
 
-        content.innerHTML = dashboard;
+        const contactId = actionButton.dataset.contactId;
 
-        loadContacts();
+        if (!contactId) {
+            alert("Contact ID is missing.");
+            return;
+        }
 
-        return;
-    }
+        let action = "";
 
-    if (viewButton) {
+        if (actionButton.id === "save-note") {
+            action = "save_note";
+        } else if (actionButton.id === "assign-to-me") {
+            action = "assign_to_me";
+        } else if (actionButton.id === "switch-contact-type") {
+            action = "switch_type";
+        }
 
-        event.preventDefault();
+        const formData = new FormData();
 
-        const contactId = viewButton.dataset.id;
+        formData.append("action", action);
+        formData.append("contact_id", contactId);
+
+        // Include the note text when saving a note
+        if (action === "save_note") {
+
+            const noteField = content.querySelector("#new-note");
+
+            if (!noteField || !noteField.value.trim()) {
+                alert("Please enter a note before saving.");
+                return;
+            }
+
+            formData.append("comment", noteField.value.trim());
+        }
+
+        const originalText = actionButton.textContent;
+
+        actionButton.disabled = true;
+        actionButton.textContent = "Processing...";
 
         try {
 
-            const response = await fetch(
-                "view-contact.php?id=" + encodeURIComponent(contactId)
-            );
+            const response = await fetch("contact-actions.php", {
+                method: "POST",
+                body: formData
+            });
 
-            if (!response.ok) {
-                throw new Error("Unable to load contact details.");
+            const data = await response.json();
+
+            if (!response.ok || data.status !== "success") {
+                throw new Error(
+                    data.message || "Unable to complete the action."
+                );
             }
 
-            const html = await response.text();
+            // Reload the contact details without refreshing the browser
+            await loadContactDetails(contactId);
 
-            content.innerHTML = html;
+            // Display confirmation
+        const feedback = document.getElementById("note-feedback");
+
+        if (feedback) {
+            feedback.textContent = data.message;
+            feedback.style.color = "#166534";
+        }
 
         } catch (error) {
 
             console.error(error);
             alert(error.message);
 
-            }
+            actionButton.disabled = false;
+            actionButton.textContent = originalText;
         }
 
     });
 
+    // Return to dashboard
     home.addEventListener("click", function(event) {
 
         event.preventDefault();
@@ -118,8 +212,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     loadContacts();
 
-
-    
+    // Load New Contact page
     async function loadNewContact() {
 
         const notice = document.getElementById("um-feedback");
@@ -138,6 +231,7 @@ document.addEventListener("DOMContentLoaded", function() {
             const html = await response.text();
 
             content.innerHTML = html;
+
             await loadAssignedUsers();
 
         } catch (error) {
@@ -149,6 +243,7 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }
 
+    // Load users into Assigned To dropdown
     async function loadAssignedUsers() {
 
         const assignedTo = content.querySelector(
@@ -165,7 +260,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
             if (!response.ok) {
                 throw new Error("Unable to retrieve users.");
-            } 
+            }
 
             const data = await response.json();
 
@@ -201,22 +296,21 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }
 
-
+    // Handle New Contact navigation
     document.addEventListener("click", function(event) {
 
-    const newContact = event.target.closest("#new-contact");
-    const addContact = event.target.closest("#add-contact");
+        const newContact = event.target.closest("#new-contact");
+        const addContact = event.target.closest("#add-contact");
 
-    if (newContact || addContact) {
+        if (newContact || addContact) {
 
-        event.preventDefault();
+            event.preventDefault();
 
-        loadNewContact();
+            loadNewContact();
 
-    }
+        }
 
     });
-
 
     // Handle New Contact form submission
     content.addEventListener("submit", async function(event) {
@@ -247,7 +341,9 @@ document.addEventListener("DOMContentLoaded", function() {
             const data = await response.json();
 
             if (!response.ok || data.status !== "success") {
-                throw new Error(data.message || "Unable to save contact.");
+                throw new Error(
+                    data.message || "Unable to save contact."
+                );
             }
 
             feedback.textContent = data.message;
@@ -268,9 +364,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
         }
 
-});
-
-
-
+    });
 
 });

@@ -19,29 +19,37 @@ if (empty($_SESSION['logged_in']) || empty($_SESSION['user_id'])) {
         <form id="um-new-contact" class="um-form">
             <div id="contact-feedback"></div>
 
-            <label>
-                Title
-                <select name="title" required>
-                    <option value="">Select Title</option>
-                    <option value="Mr">Mr</option>
-                    <option value="Mrs">Mrs</option>
-                    <option value="Ms">Ms</option>
-                    <option value="Dr">Dr</option>
-                    <option value="Prof">Prof</option>
-                </select>
-            </label>
+            <div class="um-name-group">
 
-            <label>
-                First Name
-                <input type="text" name="firstname"
-                       maxlength="100" required>
-            </label>
+                <label>
+                    Title
+                    <select name="title" required>
+                        <option value="">Select Title</option>
+                        <option value="Mr">Mr</option>
+                        <option value="Mrs">Mrs</option>
+                        <option value="Ms">Ms</option>
+                        <option value="Dr">Dr</option>
+                        <option value="Prof">Prof</option>
+                    </select>
+                </label>
 
-            <label>
-                Last Name
-                <input type="text" name="lastname"
-                       maxlength="100" required>
-            </label>
+                <div class="um-name-row">
+
+                    <label>
+                        First Name
+                        <input type="text" name="firstname"
+                               maxlength="100" required>
+                    </label>
+
+                    <label>
+                        Last Name
+                        <input type="text" name="lastname"
+                               maxlength="100" required>
+                    </label>
+
+                </div>
+
+            </div>
 
             <label>
                 Email
