@@ -40,22 +40,69 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     }
 
-    content.addEventListener("click", function(event) {
+    content.addEventListener("click", async function(event) {
 
-        const button = event.target.closest(".filter");
+    // Handle contact filters
+    const button = event.target.closest(".filter");
 
-        if (button) {
+    if (button) {
 
-            const filters = content.querySelectorAll(".filter");
+        const filters = content.querySelectorAll(".filter");
 
-            filters.forEach(function(filter) {
-                filter.classList.remove("active");
-            });
+        filters.forEach(function(filter) {
+            filter.classList.remove("active");
+        });
 
-            button.classList.add("active");
+        button.classList.add("active");
 
-            loadContacts(button.dataset.filter);
+        loadContacts(button.dataset.filter);
+        return;
+    }
+
+    // Handle View Contact
+    const viewButton = event.target.closest(".view-contact");
+    // Handle Back to Contacts
+    const backButton = event.target.closest("#back-to-contacts");
+
+    if (backButton) {
+
+        event.preventDefault();
+
+        content.innerHTML = dashboard;
+
+        loadContacts();
+
+        return;
+    }
+
+    if (viewButton) {
+
+        event.preventDefault();
+
+        const contactId = viewButton.dataset.id;
+
+        try {
+
+            const response = await fetch(
+                "view-contact.php?id=" + encodeURIComponent(contactId)
+            );
+
+            if (!response.ok) {
+                throw new Error("Unable to load contact details.");
+            }
+
+            const html = await response.text();
+
+            content.innerHTML = html;
+
+        } catch (error) {
+
+            console.error(error);
+            alert(error.message);
+
+            }
         }
+
     });
 
     home.addEventListener("click", function(event) {
@@ -70,5 +117,160 @@ document.addEventListener("DOMContentLoaded", function() {
     });
 
     loadContacts();
+
+
+    
+    async function loadNewContact() {
+
+        const notice = document.getElementById("um-feedback");
+
+        notice.textContent = "";
+        notice.classList.remove("um-error");
+
+        try {
+
+            const response = await fetch("new-contact.php");
+
+            if (!response.ok) {
+                throw new Error("Unable to load New Contact form.");
+            }
+
+            const html = await response.text();
+
+            content.innerHTML = html;
+            await loadAssignedUsers();
+
+        } catch (error) {
+
+            notice.textContent = error.message;
+            notice.classList.add("um-error");
+
+            console.error(error);
+        }
+    }
+
+    async function loadAssignedUsers() {
+
+        const assignedTo = content.querySelector(
+            'select[name="assigned_to"]'
+        );
+
+        if (!assignedTo) {
+            return;
+        }
+
+        try {
+
+            const response = await fetch("users/get-users.php");
+
+            if (!response.ok) {
+                throw new Error("Unable to retrieve users.");
+            } 
+
+            const data = await response.json();
+
+            if (data.status !== "success") {
+                throw new Error(data.message);
+            }
+
+            assignedTo.innerHTML =
+                '<option value="">Select User</option>';
+
+            data.users.forEach(function(user) {
+
+                const option = document.createElement("option");
+
+                option.value = user.id;
+
+                option.textContent =
+                    user.firstname + " " + user.lastname;
+
+                assignedTo.appendChild(option);
+
+            });
+
+            assignedTo.disabled = false;
+
+        } catch (error) {
+
+            assignedTo.innerHTML =
+                '<option value="">Unable to load users</option>';
+
+            console.error(error);
+
+        }
+    }
+
+
+    document.addEventListener("click", function(event) {
+
+    const newContact = event.target.closest("#new-contact");
+    const addContact = event.target.closest("#add-contact");
+
+    if (newContact || addContact) {
+
+        event.preventDefault();
+
+        loadNewContact();
+
+    }
+
+    });
+
+
+    // Handle New Contact form submission
+    content.addEventListener("submit", async function(event) {
+
+        const form = event.target.closest("#um-new-contact");
+
+        if (!form) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const feedback = document.getElementById("contact-feedback");
+        const submitButton = form.querySelector('button[type="submit"]');
+
+        feedback.textContent = "";
+        submitButton.disabled = true;
+
+        try {
+
+            const formData = new FormData(form);
+
+            const response = await fetch("save-contact.php", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || data.status !== "success") {
+                throw new Error(data.message || "Unable to save contact.");
+            }
+
+            feedback.textContent = data.message;
+            feedback.classList.remove("um-error");
+            feedback.classList.add("um-success");
+
+            form.reset();
+
+        } catch (error) {
+
+            feedback.textContent = error.message;
+            feedback.classList.remove("um-success");
+            feedback.classList.add("um-error");
+
+        } finally {
+
+            submitButton.disabled = false;
+
+        }
+
+});
+
+
+
 
 });

@@ -7,7 +7,7 @@ if (empty($_SESSION['logged_in']) || empty($_SESSION['user_id'])) {
     exit("Unauthorized access");
 }
 
-require_once __DIR__ . '/users/db.php';
+require_once __DIR__ . '/db.php';
 
 $filter = $_GET['filter'] ?? 'all';
 
@@ -54,23 +54,27 @@ $contacts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
         <tr>
             <td>
-                <?= htmlspecialchars($contact['title'] . ' ' .
-                    $contact['firstname'] . ' ' .
-                    $contact['lastname']) ?>
+                <?= htmlspecialchars(
+                $contact['title'] . ' ' .
+                $contact['firstname'] . ' ' .
+                $contact['lastname'],
+                ENT_QUOTES,
+                'UTF-8'
+                ) ?>
             </td>
 
             <td>
-                <?= htmlspecialchars($contact['email'] ?? '') ?>
+                <?= htmlspecialchars($contact['email'] ?? '', ENT_QUOTES, 'UTF-8') ?>
             </td>
 
             <td>
-                <?= htmlspecialchars($contact['company'] ?? '') ?>
+                <?= htmlspecialchars($contact['company'] ?? '', ENT_QUOTES, 'UTF-8') ?>
             </td>
 
             <td>
                 <span class="<?= $contact['type'] === 'Sales Lead'
                     ? 'sales-lead' : 'support' ?>">
-                    <?= htmlspecialchars($contact['type']) ?>
+                    <?= htmlspecialchars($contact['type'], ENT_QUOTES, 'UTF-8') ?>
                 </span>
             </td>
 
